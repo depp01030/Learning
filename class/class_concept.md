@@ -1,4 +1,4 @@
-#Class
+# Class
 - 預設添加函數
 ![alt text](image-1.png)
 - 權限問題
@@ -69,15 +69,17 @@
     - 重複釋放的問題
     - 為了解決重複釋放，要new一個heap 記憶體空間
     - 預設的賦值函式是用淺拷貝，在遇到屬性是指針時，也會有問題
-    ```cpp
-    Point::Point(const Point &p) { //拷貝函數, m_size 是指針
-    m_x = p.m_x;
-    m_y = p.m_y;
-    if (p.m_size != nullptr) {
-        // m_size = p.m_size // 預設，這樣會指向同一個位置，會發生重複釋放。
-        m_size = new int (*p.m_size);
-    }
-    // m_size = p.m_size;
-    cout << "call copy constructor" << endl;
-    }
-    ```
+
+
+```cpp
+Point::Point(const Point &p) { //拷貝函數, m_size 是指針
+m_x = p.m_x;
+m_y = p.m_y;
+if (p.m_size != nullptr) {
+    // m_size = p.m_size // 預設，這樣會指向同一個位置，會發生重複釋放。
+    m_size = new int (*p.m_size);
+}
+// m_size = p.m_size;
+cout << "call copy constructor" << endl;
+}
+```
